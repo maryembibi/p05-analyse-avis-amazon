@@ -1,0 +1,2 @@
+table_iceberg,snapshot_id,committed_at,lot,seuil_support
+lake.gold.product_month_metrics,5261175377281110959,2026-11-28 23:26:29.412,lot20pct,""
