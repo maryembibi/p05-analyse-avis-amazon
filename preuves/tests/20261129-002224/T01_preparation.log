@@ -1,0 +1,14 @@
+
+=== PREPARATION TERMINEE : jouet ===
+Lignes lues               : 9
+Hors lot (100 % produits) : 0
+Rejetes                   : 4  {'json_invalide': 1, 'parent_asin_absent': 1, 'note_hors_1_5': 1, 'texte_vide': 1}
+Doublons                  : 1
+Avis retenus (notes)      : 4
+Avis retenus (tokens)     : 3  (sans token : 1)
+N produits (pour MR2)     : 2
+Tokens / vocabulaire      : 12 / 10
+Periode                   : 2023-01 -> 2023-02
+Duree                     : 0.0 s
+
+Sorties dans : C:\big_data_proj\preuves\tests\20261129-002224\silver\jouet

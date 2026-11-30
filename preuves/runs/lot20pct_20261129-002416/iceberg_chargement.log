@@ -1,0 +1,69 @@
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /root/.ivy2/cache
+The jars for the packages stored in: /root/.ivy2/jars
+org.apache.iceberg#iceberg-spark-runtime-3.5_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-e5d76a14-184c-43f6-8606-38a60c820828;1.0
+	confs: [default]
+	found org.apache.iceberg#iceberg-spark-runtime-3.5_2.12;1.6.1 in central
+:: resolution report :: resolve 69ms :: artifacts dl 3ms
+	:: modules in use:
+	org.apache.iceberg#iceberg-spark-runtime-3.5_2.12;1.6.1 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   1   |   0   |   0   |   0   ||   1   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-e5d76a14-184c-43f6-8606-38a60c820828
+	confs: [default]
+	0 artifacts copied, 1 already retrieved (0kB/4ms)
+26/11/28 23:26:11 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/28 23:26:13 WARN HiveConf: HiveConf of name hive.stats.jdbc.timeout does not exist
+26/11/28 23:26:13 WARN HiveConf: HiveConf of name hive.stats.retries.wait does not exist
+26/11/28 23:26:15 WARN ObjectStore: Version information not found in metastore. hive.metastore.schema.verification is not enabled so recording the schema version 2.3.0
+26/11/28 23:26:15 WARN ObjectStore: setMetaStoreSchemaVersion called but recording version is disabled: version = 2.3.0, comment = Set by MetaStore UNKNOWN@172.19.0.5
+Spark master: local[2], Application Id: local-1795908372751
+Response code
+Time taken: 0.969 seconds
+Response code
+Time taken: 0.021 seconds
+Time taken: 0.324 seconds
+Response code
+Time taken: 0.038 seconds
+Response code
+Response code
+Time taken: 0.045 seconds
+Time taken: 0.044 seconds
+Response code
+Response code
+Time taken: 0.384 seconds
+Response code
+Time taken: 0.029 seconds
+Response code
+Time taken: 0.029 seconds
+Response code
+Time taken: 0.036 seconds
+Time taken: 0.581 seconds
+Response code
+Time taken: 0.555 seconds
+Response code
+Time taken: 0.539 seconds
+Response code
+Time taken: 0.131 seconds
+Response code
+Time taken: 5.741 seconds
+Response code
+Time taken: 3.977 seconds
+Response code
+Response code
+Time taken: 0.613 seconds
+Response code
+Time taken: 2.495 seconds
+controle	lignes_iceberg	lignes_source
+silver.reviews_clean	423392	423392
+gold.product_terms	2440603	2440603
+gold.product_month_metrics	144347	144347
+gold.products (avis agreges)	423392	423392
+Time taken: 0.916 seconds, Fetched 4 row(s)

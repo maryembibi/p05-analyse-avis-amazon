@@ -1,0 +1,15 @@
+﻿[00:13:26] === P05 : pipeline du lot lot5pct (5 % des produits), run lot5pct_20261129-001326 ===
+[00:13:26] Etape 0 : demarrage du cluster (HDFS, YARN, Spark/Iceberg)
+[00:15:58]   HDFS pret.
+[00:15:58] Etape 0 bis : compilation des jobs Java (Maven dans Docker)
+[00:16:05]   jar compile en 6.4 s.
+[00:16:05] Etape 1 : lot silver existant reutilise : lot5pct_nlp-v1_20261103-112818 (option -Reprepare pour le refaire)
+[00:16:05] Controle du manifeste (refus d'un dataset ou d'un manifeste incoherent)
+[00:16:06]   manifeste valide : N = 4743 produits, 105303 avis (notes), 105202 avis (tokens), 1923280 tokens
+[00:16:06] Etape 2 : ingestion HDFS (bronze et silver)
+[00:16:11]   HDFS : /p05/bronze et /p05/silver/lot5pct_nlp-v1_20261103-112818 presents
+[00:16:11] Etape 3 : MR3 lance en parallele de MR1 (independants), puis MR2 apres succes de MR1
+[00:16:36]   MR1 termine (23.792 s)
+[00:16:55]   MR2 termine (17.243 s)
+[00:16:55] ECHEC : MR3
+[00:16:55] Journaux : C:\big_data_proj\preuves\runs\lot5pct_20261129-001326

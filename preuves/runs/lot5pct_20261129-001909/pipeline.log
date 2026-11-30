@@ -1,0 +1,40 @@
+﻿[00:19:09] === P05 : pipeline du lot lot5pct (5 % des produits), run lot5pct_20261129-001909 ===
+[00:19:09] Etape 0 : demarrage du cluster (HDFS, YARN, Spark/Iceberg)
+[00:19:11]   HDFS pret.
+[00:19:11] Etape 0 bis : compilation des jobs Java (Maven dans Docker)
+[00:19:14]   jar compile en 3.6 s.
+[00:19:14] Etape 1 : lot silver existant reutilise : lot5pct_nlp-v1_20261103-112818 (option -Reprepare pour le refaire)
+[00:19:14] Controle du manifeste (refus d'un dataset ou d'un manifeste incoherent)
+[00:19:15]   manifeste valide : N = 4743 produits, 105303 avis (notes), 105202 avis (tokens), 1923280 tokens
+[00:19:15] Etape 2 : ingestion HDFS (bronze et silver)
+[00:19:20]   HDFS : /p05/bronze et /p05/silver/lot5pct_nlp-v1_20261103-112818 presents
+[00:19:20] Etape 3 : MR3 lance en parallele de MR1 (independants), puis MR2 apres succes de MR1
+[00:19:41]   MR1 termine (19.301 s)
+[00:20:02]   MR2 termine (19.28 s)
+[00:20:02]   MR3 termine (18.657 s)
+[00:20:02] Controles des jobs (valeurs attendues lues dans le manifeste)
+[00:20:02]   [OK] MR1 avis lus = avis_retenus_tokens : obtenu 105202, attendu 105202
+[00:20:02]   [OK] MR1 tokens emis = total_tokens : obtenu 1923280, attendu 1923280
+[00:20:02]   [OK] MR1 lignes malformees : obtenu 0, attendu 0
+[00:20:02]   [OK] MR2 lignes lues = couples MR1 : obtenu 602827, attendu 602827
+[00:20:02]   [OK] MR2 termes distincts = vocabulaire : obtenu 31605, attendu 31605
+[00:20:02]   [OK] MR2 df > N : obtenu 0, attendu 0
+[00:20:02]   [OK] MR2 TF-IDF NaN/infini : obtenu 0, attendu 0
+[00:20:02]   [OK] MR3 avis agreges = avis_retenus_notes : obtenu 105303, attendu 105303
+[00:20:02]   [OK] MR3 incoherences de classes : obtenu 0, attendu 0
+[00:20:02]   [OK] MR3 moyennes hors [1,5] : obtenu 0, attendu 0
+[00:20:06] Etape 4 : chargement des tables Iceberg (Spark SQL, integration uniquement)
+[00:20:39]   [OK] Iceberg silver.reviews_clean : lignes table = lignes source : obtenu 105303, attendu 105303
+[00:20:39]   [OK] Iceberg gold.product_terms : lignes table = lignes source : obtenu 602827, attendu 602827
+[00:20:39]   [OK] Iceberg gold.product_month_metrics : lignes table = lignes source : obtenu 35410, attendu 35410
+[00:20:39]   [OK] Iceberg gold.products (avis agreges) : lignes table = lignes source : obtenu 105303, attendu 105303
+[00:20:39] Etape 5 : requetes SQL (Top-K, tendance, themes x notation, snapshots)
+[00:20:55]   resultats : C:\big_data_proj\preuves\runs\lot5pct_20261129-001909\iceberg_requetes.log
+[00:20:55] Etape 6 : extraits pour le tableau de bord
+[00:21:09]   extraits ecrits dans restitution\lot5pct\
+[00:21:09] === Resume ===
+[00:21:09]   Controles OK : 14 / 14
+[00:21:09]   Temps (s) : preparation 53,8 | MR1 19,301 | MR2 19,28 | MR3 18,657 | Iceberg 33,1
+[00:21:09]   Tailles HDFS (octets) : MR1 12073358 | MR2 22762987 | MR3 1359822
+[00:21:09]   Journaux : C:\big_data_proj\preuves\runs\lot5pct_20261129-001909
+[00:21:09]   Tableau de bord : py -m streamlit run restitution\app.py

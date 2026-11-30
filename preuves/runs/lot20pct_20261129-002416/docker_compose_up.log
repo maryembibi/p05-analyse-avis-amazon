@@ -1,0 +1,5 @@
+ Container namenode  Running
+ Container spark  Running
+ Container datanode  Running
+ Container resourcemanager  Running
+ Container nodemanager  Running

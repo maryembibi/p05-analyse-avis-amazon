@@ -1,0 +1,72 @@
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /root/.ivy2/cache
+The jars for the packages stored in: /root/.ivy2/jars
+org.apache.iceberg#iceberg-spark-runtime-3.5_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-569225af-7f44-499a-88dc-c7ca3d764d25;1.0
+	confs: [default]
+	found org.apache.iceberg#iceberg-spark-runtime-3.5_2.12;1.6.1 in central
+downloading https://repo1.maven.org/maven2/org/apache/iceberg/iceberg-spark-runtime-3.5_2.12/1.6.1/iceberg-spark-runtime-3.5_2.12-1.6.1.jar ...
+	[SUCCESSFUL ] org.apache.iceberg#iceberg-spark-runtime-3.5_2.12;1.6.1!iceberg-spark-runtime-3.5_2.12.jar (9000ms)
+:: resolution report :: resolve 965ms :: artifacts dl 9002ms
+	:: modules in use:
+	org.apache.iceberg#iceberg-spark-runtime-3.5_2.12;1.6.1 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   1   |   1   |   1   |   0   ||   1   |   1   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-569225af-7f44-499a-88dc-c7ca3d764d25
+	confs: [default]
+	1 artifacts copied, 0 already retrieved (40844kB/44ms)
+26/11/28 23:20:18 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/28 23:20:20 WARN HiveConf: HiveConf of name hive.stats.jdbc.timeout does not exist
+26/11/28 23:20:20 WARN HiveConf: HiveConf of name hive.stats.retries.wait does not exist
+26/11/28 23:20:23 WARN ObjectStore: Version information not found in metastore. hive.metastore.schema.verification is not enabled so recording the schema version 2.3.0
+26/11/28 23:20:23 WARN ObjectStore: setMetaStoreSchemaVersion called but recording version is disabled: version = 2.3.0, comment = Set by MetaStore UNKNOWN@172.19.0.5
+26/11/28 23:20:23 WARN ObjectStore: Failed to get database default, returning NoSuchObjectException
+Spark master: local[2], Application Id: local-1795908019713
+Response code
+Time taken: 1.198 seconds
+Response code
+Time taken: 0.023 seconds
+Time taken: 0.32 seconds
+Response code
+Response code
+Time taken: 0.048 seconds
+Response code
+Time taken: 0.041 seconds
+Response code
+Time taken: 0.043 seconds
+Response code
+Time taken: 0.638 seconds
+Time taken: 0.111 seconds
+Response code
+Response code
+Time taken: 0.093 seconds
+Response code
+Time taken: 0.097 seconds
+Response code
+Time taken: 0.441 seconds
+Response code
+Time taken: 0.106 seconds
+Response code
+Time taken: 0.507 seconds
+Time taken: 0.499 seconds
+Response code
+Time taken: 4.905 seconds
+Response code
+Response code
+Time taken: 2.22 seconds
+Response code
+Time taken: 1.627 seconds
+Response code
+Time taken: 1.983 seconds
+Time taken: 0.719 seconds, Fetched 4 row(s)
+controle	lignes_iceberg	lignes_source
+silver.reviews_clean	105303	105303
+gold.product_terms	602827	602827
+gold.product_month_metrics	35410	35410
+gold.products (avis agreges)	105303	105303

@@ -1,4 +1,4 @@
-# P05 - Cluster Hadoop pseudo-distribue (HDFS + YARN) pour poste 12 Go RAM
+# P05 - Cluster Hadoop pseudo-distribue (HDFS + YARN) + Spark SQL/Iceberg
 # Lancement : docker compose up -d      Arret (donnees conservees) : docker compose stop
 # Interfaces : HDFS http://localhost:9870   YARN http://localhost:8088
 name: p05-hadoop
@@ -53,6 +53,22 @@ services:
     depends_on:
       - resourcemanager
 
+  # Spark SQL : UNIQUEMENT integration Iceberg et requetes SQL (pas de calcul MapReduce)
+  spark:
+    image: apache/spark:3.5.3
+    container_name: spark
+    hostname: spark
+    user: root
+    command: ["sleep", "infinity"]
+    working_dir: /tmp
+    volumes:
+      - ./:/projet
+      - ./lakehouse/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf:ro
+      - spark-ivy:/root/.ivy2                # cache du runtime Iceberg (telecharge une fois)
+    depends_on:
+      - namenode
+
 volumes:
   namenode-data:
   datanode-data:
+  spark-ivy:

@@ -1,0 +1,95 @@
+2026-11-28 23:25:10 INFO  DefaultNoHARMFailoverProxyProvider:64 - Connecting to ResourceManager at resourcemanager/172.19.0.3:8032
+2026-11-28 23:25:10 INFO  JobResourceUploader:907 - Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/hadoop/.staging/job_1795907728349_0010
+2026-11-28 23:25:10 INFO  FileInputFormat:300 - Total input files to process : 1
+2026-11-28 23:25:10 INFO  JobSubmitter:202 - number of splits:1
+2026-11-28 23:25:11 INFO  JobSubmitter:298 - Submitting tokens for job: job_1795907728349_0010
+2026-11-28 23:25:11 INFO  JobSubmitter:299 - Executing with tokens: []
+2026-11-28 23:25:11 INFO  Configuration:2854 - resource-types.xml not found
+2026-11-28 23:25:11 INFO  ResourceUtils:476 - Unable to find 'resource-types.xml'.
+2026-11-28 23:25:11 INFO  YarnClientImpl:338 - Submitted application application_1795907728349_0010
+2026-11-28 23:25:11 INFO  Job:1682 - The url to track the job: http://resourcemanager:8088/proxy/application_1795907728349_0010/
+2026-11-28 23:25:11 INFO  Job:1727 - Running job: job_1795907728349_0010
+2026-11-28 23:25:16 INFO  Job:1748 - Job job_1795907728349_0010 running in uber mode : false
+2026-11-28 23:25:16 INFO  Job:1755 -  map 0% reduce 0%
+2026-11-28 23:25:22 INFO  Job:1755 -  map 100% reduce 0%
+2026-11-28 23:25:27 INFO  Job:1755 -  map 100% reduce 100%
+2026-11-28 23:25:27 INFO  Job:1766 - Job job_1795907728349_0010 completed successfully
+2026-11-28 23:25:27 INFO  Job:1773 - Counters: 56
+	File System Counters
+		FILE: Number of bytes read=8805173
+		FILE: Number of bytes written=18164599
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=16935829
+		HDFS: Number of bytes written=5544507
+		HDFS: Number of read operations=8
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=1
+		Launched reduce tasks=1
+		Rack-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=8157
+		Total time spent by all reduces in occupied slots (ms)=7407
+		Total time spent by all map tasks (ms)=2719
+		Total time spent by all reduce tasks (ms)=2469
+		Total vcore-milliseconds taken by all map tasks=2719
+		Total vcore-milliseconds taken by all reduce tasks=2469
+		Total megabyte-milliseconds taken by all map tasks=2088192
+		Total megabyte-milliseconds taken by all reduce tasks=1896192
+	Map-Reduce Framework
+		Map input records=423392
+		Map output records=423392
+		Map output bytes=24980128
+		Map output materialized bytes=8805173
+		Input split bytes=149
+		Combine input records=423392
+		Combine output records=144347
+		Reduce input groups=144347
+		Reduce shuffle bytes=8805173
+		Reduce input records=144347
+		Reduce output records=144347
+		Spilled Records=288694
+		Shuffled Maps =1
+		Failed Shuffles=0
+		Merged Map outputs=1
+		GC time elapsed (ms)=121
+		CPU time spent (ms)=5870
+		Physical memory (bytes) snapshot=748134400
+		Virtual memory (bytes) snapshot=4918124544
+		Total committed heap usage (bytes)=586678272
+		Peak Map Physical memory (bytes)=415354880
+		Peak Map Virtual memory (bytes)=2449690624
+		Peak Reduce Physical memory (bytes)=332779520
+		Peak Reduce Virtual memory (bytes)=2468433920
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	File Input Format Counters 
+		Bytes Read=16935680
+	File Output Format Counters 
+		Bytes Written=5544507
+	p05.mr3.TendancesMensuelles$Compteurs
+		AVIS_AGREGES=423392
+		AVIS_LUS=423392
+
+=== P05-MR3 : bilan ===
+Statut                 : SUCCES
+Duree                  : 17.258 s
+Avis lus               : 423392
+Lignes malformees      : 0
+Mois invalides         : 0
+Notes hors bornes      : 0
+Entrees Combiner       : 423392
+Sorties Combiner       : 144347
+Couples produit-mois   : 144347
+Avis agreges           : 423392
+Incoherences classes   : 0
+Moyennes hors [1,5]    : 0
+Sortie                 : /p05/gold/mr3_product_month/lot20pct_20261129-002416

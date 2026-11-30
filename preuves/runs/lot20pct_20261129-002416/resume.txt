@@ -1,0 +1,21 @@
+﻿
+Controle                                                            Obtenu  Attendu Etat
+--------                                                            ------  ------- ----
+MR1 avis lus = avis_retenus_tokens                                  423046  423046  OK  
+MR1 tokens emis = total_tokens                                      7762911 7762911 OK  
+MR1 lignes malformees                                               0       0       OK  
+MR2 lignes lues = couples MR1                                       2440603 2440603 OK  
+MR2 termes distincts = vocabulaire                                  64476   64476   OK  
+MR2 df > N                                                          0       0       OK  
+MR2 TF-IDF NaN/infini                                               0       0       OK  
+MR3 avis agreges = avis_retenus_notes                               423392  423392  OK  
+MR3 incoherences de classes                                         0       0       OK  
+MR3 moyennes hors [1,5]                                             0       0       OK  
+Iceberg silver.reviews_clean : lignes table = lignes source         423392  423392  OK  
+Iceberg gold.product_terms : lignes table = lignes source           2440603 2440603 OK  
+Iceberg gold.product_month_metrics : lignes table = lignes source   144347  144347  OK  
+Iceberg gold.products (avis agreges) : lignes table = lignes source 423392  423392  OK  
+
+
+
+Mesures : 2026-11-29 00:27;lot20pct;lot20pct_20261129-002416;lot20pct_nlp-v1_20261128-232422;423392;423046;18858;7762911;36,3;29,267;24,175;17,258;23;48884538;96041142;5544507;14/14

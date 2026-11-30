@@ -1,0 +1,94 @@
+2026-11-28 23:25:41 INFO  DefaultNoHARMFailoverProxyProvider:64 - Connecting to ResourceManager at resourcemanager/172.19.0.3:8032
+2026-11-28 23:25:41 INFO  JobResourceUploader:907 - Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/hadoop/.staging/job_1795907728349_0012
+2026-11-28 23:25:41 INFO  FileInputFormat:300 - Total input files to process : 1
+2026-11-28 23:25:41 INFO  JobSubmitter:202 - number of splits:1
+2026-11-28 23:25:41 INFO  JobSubmitter:298 - Submitting tokens for job: job_1795907728349_0012
+2026-11-28 23:25:41 INFO  JobSubmitter:299 - Executing with tokens: []
+2026-11-28 23:25:41 INFO  Configuration:2854 - resource-types.xml not found
+2026-11-28 23:25:41 INFO  ResourceUtils:476 - Unable to find 'resource-types.xml'.
+2026-11-28 23:25:41 INFO  YarnClientImpl:338 - Submitted application application_1795907728349_0012
+2026-11-28 23:25:41 INFO  Job:1682 - The url to track the job: http://resourcemanager:8088/proxy/application_1795907728349_0012/
+2026-11-28 23:25:41 INFO  Job:1727 - Running job: job_1795907728349_0012
+2026-11-28 23:25:46 INFO  Job:1748 - Job job_1795907728349_0012 running in uber mode : false
+2026-11-28 23:25:46 INFO  Job:1755 -  map 0% reduce 0%
+2026-11-28 23:25:55 INFO  Job:1755 -  map 100% reduce 0%
+2026-11-28 23:26:05 INFO  Job:1755 -  map 100% reduce 100%
+2026-11-28 23:26:05 INFO  Job:1766 - Job job_1795907728349_0012 completed successfully
+2026-11-28 23:26:05 INFO  Job:1773 - Counters: 57
+	File System Counters
+		FILE: Number of bytes read=107531506
+		FILE: Number of bytes written=161851331
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=48884685
+		HDFS: Number of bytes written=96041142
+		HDFS: Number of read operations=8
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=1
+		Launched reduce tasks=1
+		Rack-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=16026
+		Total time spent by all reduces in occupied slots (ms)=21393
+		Total time spent by all map tasks (ms)=5342
+		Total time spent by all reduce tasks (ms)=7131
+		Total vcore-milliseconds taken by all map tasks=5342
+		Total vcore-milliseconds taken by all reduce tasks=7131
+		Total megabyte-milliseconds taken by all map tasks=4102656
+		Total megabyte-milliseconds taken by all reduce tasks=5476608
+	Map-Reduce Framework
+		Map input records=2440603
+		Map output records=2440603
+		Map output bytes=48884538
+		Map output materialized bytes=53765750
+		Input split bytes=147
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=64476
+		Reduce shuffle bytes=53765750
+		Reduce input records=2440603
+		Reduce output records=2440603
+		Spilled Records=7321809
+		Shuffled Maps =1
+		Failed Shuffles=0
+		Merged Map outputs=1
+		GC time elapsed (ms)=280
+		CPU time spent (ms)=15670
+		Physical memory (bytes) snapshot=772534272
+		Virtual memory (bytes) snapshot=4921417728
+		Total committed heap usage (bytes)=594542592
+		Peak Map Physical memory (bytes)=415363072
+		Peak Map Virtual memory (bytes)=2455379968
+		Peak Reduce Physical memory (bytes)=357171200
+		Peak Reduce Virtual memory (bytes)=2466037760
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	File Input Format Counters 
+		Bytes Read=48884538
+	File Output Format Counters 
+		Bytes Written=96041142
+	p05.mr2.TfIdfProduit$Compteurs
+		COUPLES_EMIS=2440603
+		LIGNES_LUES=2440603
+		TERMES_DISTINCTS=64476
+
+=== P05-MR2 : bilan ===
+Statut                 : SUCCES
+Duree                  : 24.175 s
+N (manifeste)          : 18858
+Lignes MR1 lues        : 2440603
+Lignes malformees      : 0
+Termes distincts       : 64476
+Couples emis           : 2440603
+Doublons produit-terme : 0
+df > N (doit etre 0)   : 0
+TF-IDF NaN/infini      : 0
+Sortie                 : /p05/gold/mr2_product_tfidf/lot20pct_20261129-002416

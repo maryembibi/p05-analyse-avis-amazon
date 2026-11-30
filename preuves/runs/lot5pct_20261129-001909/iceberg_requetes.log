@@ -1,0 +1,197 @@
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /root/.ivy2/cache
+The jars for the packages stored in: /root/.ivy2/jars
+org.apache.iceberg#iceberg-spark-runtime-3.5_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-1f738a0f-55b5-4e0d-adfd-83986af339f4;1.0
+	confs: [default]
+	found org.apache.iceberg#iceberg-spark-runtime-3.5_2.12;1.6.1 in central
+:: resolution report :: resolve 88ms :: artifacts dl 2ms
+	:: modules in use:
+	org.apache.iceberg#iceberg-spark-runtime-3.5_2.12;1.6.1 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   1   |   0   |   0   |   0   ||   1   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-1f738a0f-55b5-4e0d-adfd-83986af339f4
+	confs: [default]
+	0 artifacts copied, 1 already retrieved (0kB/3ms)
+26/11/28 23:20:41 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/28 23:20:43 WARN HiveConf: HiveConf of name hive.stats.jdbc.timeout does not exist
+26/11/28 23:20:43 WARN HiveConf: HiveConf of name hive.stats.retries.wait does not exist
+26/11/28 23:20:45 WARN ObjectStore: Version information not found in metastore. hive.metastore.schema.verification is not enabled so recording the schema version 2.3.0
+26/11/28 23:20:45 WARN ObjectStore: setMetaStoreSchemaVersion called but recording version is disabled: version = 2.3.0, comment = Set by MetaStore UNKNOWN@172.19.0.5
+Spark master: local[2], Application Id: local-1795908042473
+namespace	tableName	isTemporary
+reviews_clean
+Time taken: 1.928 seconds, Fetched 1 row(s)
+Time taken: 0.042 seconds, Fetched 3 row(s)
+namespace	tableName	isTemporary
+product_month_metrics
+product_terms
+products
+Time taken: 0.433 seconds, Fetched 12 row(s)
+col_name	data_type	comment
+parent_asin         	string              	                    
+term                	string              	                    
+tf_raw              	int                 	MR1 : occurrences du terme dans les avis du produit
+df                  	int                 	MR2 : nombre de produits contenant le terme
+n_products          	int                 	N du manifeste      
+tfidf               	double              	MR2 : (1+ln tf) * ln((N+1)/(df+1))
+lot                 	string              	                    
+source_path         	string              	sortie HDFS du job MR2
+loaded_at           	timestamp           	                    
+# Partition Information	                    	                    
+# col_name          	data_type           	comment             
+lot                 	string              	                    
+col_name	data_type	comment
+parent_asin         	string              	                    
+review_month        	string              	                    
+review_count        	int                 	MR3 : nombre d avis du mois
+rating_sum          	double              	                    
+rating_avg          	double              	MR3 : somme / effectif
+low_count           	int                 	notes 1-2           
+neutral_count       	int                 	note 3              
+high_count          	int                 	notes 4-5           
+lot                 	string              	                    
+source_path         	string              	sortie HDFS du job MR3
+loaded_at           	timestamp           	                    
+# Partition Information	                    	                    
+# col_name          	data_type           	comment             
+lot                 	string              	                    
+Time taken: 0.051 seconds, Fetched 14 row(s)
+parent_asin	nb_avis_produit	rang	term	tf_raw	df	tfidf
+B07WTXWC32	8420	1	crumbs	568	16	41.3466
+B07WTXWC32	8420	2	linda	122	6	37.8348
+B07WTXWC32	8420	3	gap	2037	85	34.5656
+B07WTXWC32	8420	4	gaps	322	32	33.6568
+B07WTXWC32	8420	5	counters	202	23	33.3492
+B07WTXWC32	8420	6	fillers	59	7	32.4211
+B07WTXWC32	8420	7	spills	314	48	30.8637
+B07WTXWC32	8420	8	wipes	64	11	30.8487
+B07WTXWC32	8420	9	silicone	454	68	30.1133
+B07WTXWC32	8420	10	crumb	33	5	30.0046
+B092LLM7H3	4995	1	delibru	72	3	37.35
+B092LLM7H3	4995	2	keurig	1610	69	35.3481
+B092LLM7H3	4995	3	kcups	190	19	34.1644
+B092LLM7H3	4995	4	reusable	869	76	32.0079
+B092LLM7H3	4995	5	cups	1962	131	30.7383
+B092LLM7H3	4995	6	pods	455	69	30.0202
+B092LLM7H3	4995	7	kcup	112	24	29.9979
+B092LLM7H3	4995	8	refillable	118	27	29.6176
+B092LLM7H3	4995	9	grounds	676	92	29.5539
+B092LLM7H3	4995	10	environment	160	41	28.7171
+B07SM1PGJW	3752	1	keurig	1176	69	34.0237
+B07SM1PGJW	3752	2	pods	1034	69	33.4812
+B07SM1PGJW	3752	3	duo	97	12	32.889
+B07SM1PGJW	3752	4	pod	436	55	31.4197
+B07SM1PGJW	3752	5	scooper	59	10	30.8041
+B07SM1PGJW	3752	6	slim	161	29	30.7928
+B07SM1PGJW	3752	7	reusable	475	76	29.5188
+B07SM1PGJW	3752	8	kcups	80	19	29.4338
+B07SM1PGJW	3752	9	scoop	264	56	29.0761
+B07SM1PGJW	3752	10	grounds	537	92	28.6488
+Time taken: 3.931 seconds, Fetched 30 row(s)
+parent_asin	review_month	review_count	note_moyenne	part_notes_basses	part_notes_hautes	alerte
+B07WTXWC32	2017-02	7	5.0	0.0	1.0	
+B07WTXWC32	2017-03	23	4.91	0.0	1.0	
+B07WTXWC32	2017-04	4	4.75	0.0	1.0	effectif faible
+B07WTXWC32	2017-05	22	4.82	0.045	0.955	
+B07WTXWC32	2017-06	24	4.71	0.0	0.958	
+B07WTXWC32	2017-07	39	4.72	0.077	0.923	
+B07WTXWC32	2017-08	63	4.75	0.048	0.937	
+B07WTXWC32	2017-09	30	4.5	0.067	0.833	
+B07WTXWC32	2017-10	39	4.77	0.026	0.949	
+B07WTXWC32	2017-11	46	4.7	0.043	0.957	
+B07WTXWC32	2017-12	18	4.61	0.111	0.889	
+B07WTXWC32	2018-01	34	4.71	0.029	0.941	
+B07WTXWC32	2018-02	62	4.58	0.048	0.871	
+B07WTXWC32	2018-03	94	4.82	0.032	0.968	
+B07WTXWC32	2018-04	86	4.6	0.058	0.919	
+B07WTXWC32	2018-05	58	4.64	0.069	0.879	
+B07WTXWC32	2018-06	51	4.41	0.078	0.863	
+B07WTXWC32	2018-07	64	4.66	0.047	0.906	
+B07WTXWC32	2018-08	79	4.7	0.025	0.924	
+B07WTXWC32	2018-09	65	4.74	0.031	0.908	
+B07WTXWC32	2018-10	75	4.83	0.0	0.973	
+B07WTXWC32	2018-11	58	4.69	0.034	0.931	
+B07WTXWC32	2018-12	132	4.73	0.023	0.939	
+B07WTXWC32	2019-01	142	4.68	0.042	0.937	
+B07WTXWC32	2019-02	107	4.81	0.019	0.963	
+B07WTXWC32	2019-03	135	4.68	0.044	0.926	
+B07WTXWC32	2019-04	35	4.89	0.0	1.0	
+B07WTXWC32	2019-05	147	4.65	0.061	0.905	
+B07WTXWC32	2019-06	164	4.72	0.043	0.939	
+B07WTXWC32	2019-07	129	4.66	0.054	0.907	
+B07WTXWC32	2019-08	99	4.6	0.061	0.879	
+B07WTXWC32	2019-09	68	4.79	0.015	0.956	
+B07WTXWC32	2019-10	98	4.86	0.02	0.969	
+B07WTXWC32	2019-11	55	4.51	0.091	0.855	
+B07WTXWC32	2019-12	87	4.49	0.092	0.862	
+B07WTXWC32	2020-01	138	4.57	0.087	0.899	
+B07WTXWC32	2020-02	162	4.62	0.068	0.895	
+B07WTXWC32	2020-03	102	4.6	0.039	0.882	
+B07WTXWC32	2020-04	93	4.69	0.065	0.925	
+B07WTXWC32	2020-05	100	4.59	0.07	0.89	
+B07WTXWC32	2020-06	210	4.74	0.029	0.919	
+B07WTXWC32	2020-07	154	4.63	0.078	0.922	
+B07WTXWC32	2020-08	216	4.46	0.111	0.87	
+B07WTXWC32	2020-09	203	4.47	0.094	0.847	
+B07WTXWC32	2020-10	199	4.47	0.095	0.864	
+B07WTXWC32	2020-11	182	4.47	0.077	0.852	
+B07WTXWC32	2020-12	186	4.44	0.113	0.849	
+B07WTXWC32	2021-01	200	4.45	0.11	0.85	
+B07WTXWC32	2021-02	135	4.51	0.074	0.874	
+B07WTXWC32	2021-03	281	4.53	0.089	0.879	
+B07WTXWC32	2021-04	245	4.58	0.073	0.898	
+B07WTXWC32	2021-05	170	4.36	0.129	0.824	
+B07WTXWC32	2021-06	147	4.41	0.122	0.85	
+B07WTXWC32	2021-07	181	4.44	0.11	0.851	
+B07WTXWC32	2021-08	176	4.38	0.102	0.83	
+B07WTXWC32	2021-09	144	4.35	0.118	0.833	
+B07WTXWC32	2021-10	158	4.42	0.101	0.842	
+B07WTXWC32	2021-11	134	4.34	0.134	0.821	
+B07WTXWC32	2021-12	112	4.34	0.134	0.786	
+B07WTXWC32	2022-01	122	4.21	0.156	0.762	
+B07WTXWC32	2022-02	74	4.14	0.149	0.743	
+B07WTXWC32	2022-03	80	4.08	0.2	0.75	
+B07WTXWC32	2022-04	95	4.05	0.2	0.726	
+B07WTXWC32	2022-05	94	4.15	0.181	0.755	
+B07WTXWC32	2022-06	110	4.45	0.091	0.836	
+B07WTXWC32	2022-07	115	4.47	0.087	0.852	
+B07WTXWC32	2022-08	167	4.18	0.168	0.772	
+B07WTXWC32	2022-09	128	4.33	0.125	0.813	
+B07WTXWC32	2022-10	135	4.07	0.17	0.756	
+B07WTXWC32	2022-11	126	4.29	0.111	0.786	
+B07WTXWC32	2022-12	153	4.45	0.098	0.843	
+B07WTXWC32	2023-01	137	4.36	0.109	0.803	
+B07WTXWC32	2023-02	113	4.36	0.106	0.814	
+B07WTXWC32	2023-03	153	4.28	0.118	0.791	
+B07WTXWC32	2023-04	84	4.12	0.167	0.75	
+B07WTXWC32	2023-05	29	4.72	0.034	0.897	
+B07WTXWC32	2023-06	18	4.22	0.167	0.833	
+B07WTXWC32	2023-07	9	5.0	0.0	1.0	
+B07WTXWC32	2023-08	11	4.27	0.182	0.818	
+Time taken: 0.75 seconds, Fetched 79 row(s)
+parent_asin	nb_avis	note_moyenne	part_notes_basses	termes_caracteristiques
+B00U7XFU8W	41	1.02	1.0	xl, clothes, bravos, ul, detergent
+B01LYF2R0U	27	1.3	0.926	dishes, dirtier, samsung, exclude, dishwasher
+B014W61SBW	31	1.52	0.903	balance, softener, grass, deep, spin
+B014W61VNM	30	1.37	0.867	software, king, spin, agitator, balance
+B0721XVB14	21	1.52	0.857	predicted, wheel, wheels, washes, broke
+B000HM7Y6E	36	1.83	0.75	returnable, universal, knobs, goodwill, blank
+B0725H59WW	38	2.05	0.737	dishes, frigidaire, touchpad, dishwasher, rack
+B003T67MMG	29	1.9	0.724	ice, samsung, jams, frost, refrigerators
+B09S3BKQLB	32	2.13	0.719	leds, ur, light, died, lights
+B010VLRBYK	26	1.81	0.692	adapters, labels, knob, stems, markings
+Time taken: 1.343 seconds, Fetched 10 row(s)
+committed_at	snapshot_id	operation
+2026-11-28 23:20:27.098	1086497696927086147	delete
+2026-11-28 23:20:34.832	3103575981046714825	append
+Time taken: 0.271 seconds, Fetched 2 row(s)
+Time taken: 0.617 seconds, Fetched 1 row(s)
+lot	lignes	produits
+lot5pct	602827	4743

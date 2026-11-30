@@ -1,0 +1,94 @@
+2026-11-28 23:16:37 INFO  DefaultNoHARMFailoverProxyProvider:64 - Connecting to ResourceManager at resourcemanager/172.19.0.3:8032
+2026-11-28 23:16:38 INFO  JobResourceUploader:907 - Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/hadoop/.staging/job_1795907728349_0003
+2026-11-28 23:16:38 INFO  FileInputFormat:300 - Total input files to process : 1
+2026-11-28 23:16:38 INFO  JobSubmitter:202 - number of splits:1
+2026-11-28 23:16:38 INFO  JobSubmitter:298 - Submitting tokens for job: job_1795907728349_0003
+2026-11-28 23:16:38 INFO  JobSubmitter:299 - Executing with tokens: []
+2026-11-28 23:16:38 INFO  Configuration:2854 - resource-types.xml not found
+2026-11-28 23:16:38 INFO  ResourceUtils:476 - Unable to find 'resource-types.xml'.
+2026-11-28 23:16:38 INFO  YarnClientImpl:338 - Submitted application application_1795907728349_0003
+2026-11-28 23:16:38 INFO  Job:1682 - The url to track the job: http://resourcemanager:8088/proxy/application_1795907728349_0003/
+2026-11-28 23:16:38 INFO  Job:1727 - Running job: job_1795907728349_0003
+2026-11-28 23:16:43 INFO  Job:1748 - Job job_1795907728349_0003 running in uber mode : false
+2026-11-28 23:16:43 INFO  Job:1755 -  map 0% reduce 0%
+2026-11-28 23:16:49 INFO  Job:1755 -  map 100% reduce 0%
+2026-11-28 23:16:54 INFO  Job:1755 -  map 100% reduce 100%
+2026-11-28 23:16:54 INFO  Job:1766 - Job job_1795907728349_0003 completed successfully
+2026-11-28 23:16:54 INFO  Job:1773 - Counters: 57
+	File System Counters
+		FILE: Number of bytes read=13279018
+		FILE: Number of bytes written=27112103
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=12073504
+		HDFS: Number of bytes written=22762987
+		HDFS: Number of read operations=8
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=1
+		Launched reduce tasks=1
+		Rack-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=7494
+		Total time spent by all reduces in occupied slots (ms)=9135
+		Total time spent by all map tasks (ms)=2498
+		Total time spent by all reduce tasks (ms)=3045
+		Total vcore-milliseconds taken by all map tasks=2498
+		Total vcore-milliseconds taken by all reduce tasks=3045
+		Total megabyte-milliseconds taken by all map tasks=1918464
+		Total megabyte-milliseconds taken by all reduce tasks=2338560
+	Map-Reduce Framework
+		Map input records=602827
+		Map output records=602827
+		Map output bytes=12073358
+		Map output materialized bytes=13279018
+		Input split bytes=146
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=31605
+		Reduce shuffle bytes=13279018
+		Reduce input records=602827
+		Reduce output records=602827
+		Spilled Records=1205654
+		Shuffled Maps =1
+		Failed Shuffles=0
+		Merged Map outputs=1
+		GC time elapsed (ms)=96
+		CPU time spent (ms)=6440
+		Physical memory (bytes) snapshot=766312448
+		Virtual memory (bytes) snapshot=4911710208
+		Total committed heap usage (bytes)=579338240
+		Peak Map Physical memory (bytes)=409128960
+		Peak Map Virtual memory (bytes)=2446548992
+		Peak Reduce Physical memory (bytes)=357183488
+		Peak Reduce Virtual memory (bytes)=2465161216
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	File Input Format Counters 
+		Bytes Read=12073358
+	File Output Format Counters 
+		Bytes Written=22762987
+	p05.mr2.TfIdfProduit$Compteurs
+		COUPLES_EMIS=602827
+		LIGNES_LUES=602827
+		TERMES_DISTINCTS=31605
+
+=== P05-MR2 : bilan ===
+Statut                 : SUCCES
+Duree                  : 17.243 s
+N (manifeste)          : 4743
+Lignes MR1 lues        : 602827
+Lignes malformees      : 0
+Termes distincts       : 31605
+Couples emis           : 602827
+Doublons produit-terme : 0
+df > N (doit etre 0)   : 0
+TF-IDF NaN/infini      : 0
+Sortie                 : /p05/gold/mr2_product_tfidf/lot5pct_20261129-001326

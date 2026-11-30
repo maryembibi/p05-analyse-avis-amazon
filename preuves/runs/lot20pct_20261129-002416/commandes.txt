@@ -1,0 +1,17 @@
+﻿[docker_compose_up] docker compose up -d
+[hdfs_safemode] docker exec namenode hdfs dfsadmin -safemode get
+[compilation_maven] docker run --rm -v "C:\big_data_proj\p05-mapreduce:/app" -v p05-maven:/root/.m2 -w /app maven:3.9-eclipse-temurin-11 mvn -q package
+[preparation_silver] py preparer_silver.py Appliances.jsonl.gz --pourcentage 20
+[hdfs_mkdir] docker exec namenode hdfs dfs -mkdir -p /p05/bronze /p05/silver /p05/gold
+[hdfs_test_bronze] docker exec namenode hdfs dfs -test -e /p05/bronze/Appliances.jsonl.gz
+[hdfs_test_silver] docker exec namenode hdfs dfs -test -d /p05/silver/lot20pct_nlp-v1_20261128-232422
+[hdfs_put_silver] docker exec namenode hdfs dfs -put /projet/silver/lot20pct_nlp-v1_20261128-232422 /p05/silver/
+[mr3] (en parallele) docker exec namenode yarn jar /projet/p05-mapreduce/target/p05-mapreduce.jar p05.mr3.TendancesMensuelles /p05/silver/lot20pct_nlp-v1_20261128-232422/notes /p05/gold/mr3_product_month/lot20pct_20261129-002416
+[mr1] docker exec namenode yarn jar /projet/p05-mapreduce/target/p05-mapreduce.jar p05.mr1.FrequencesProduitTerme /p05/silver/lot20pct_nlp-v1_20261128-232422/tokens /p05/gold/mr1_product_tf/lot20pct_20261129-002416
+[mr2] docker exec namenode yarn jar /projet/p05-mapreduce/target/p05-mapreduce.jar p05.mr2.TfIdfProduit -D p05.N=18858 /p05/gold/mr1_product_tf/lot20pct_20261129-002416 /p05/gold/mr2_product_tfidf/lot20pct_20261129-002416
+[taille_mr1] docker exec namenode hdfs dfs -du -s /p05/gold/mr1_product_tf/lot20pct_20261129-002416
+[taille_mr2] docker exec namenode hdfs dfs -du -s /p05/gold/mr2_product_tfidf/lot20pct_20261129-002416
+[taille_mr3] docker exec namenode hdfs dfs -du -s /p05/gold/mr3_product_month/lot20pct_20261129-002416
+[iceberg_chargement] docker exec spark /opt/spark/bin/spark-sql -d lot=lot20pct -d silver_run=lot20pct_nlp-v1_20261128-232422 -d gold_run=lot20pct_20261129-002416 -f /projet/lakehouse/charger_iceberg.sql
+[iceberg_requetes] docker exec spark /opt/spark/bin/spark-sql -d lot=lot20pct -d min_tf=2 -d min_df=3 -d min_avis=20 -f /projet/lakehouse/requetes.sql
+[iceberg_export] docker exec spark /opt/spark/bin/spark-sql -d lot=lot20pct -d min_tf=2 -d min_df=3 -f /projet/lakehouse/exporter_restitution.sql

@@ -1,0 +1,14 @@
+﻿
+Test                                   Etat   Detail                                                               
+----                                   ----   ------                                                               
+T01 JSONL invalide et rejets           REUSSI 9 lignes, rejetes 4 (attendu 4), doublons 1 (attendu 1), pas de crash
+T02 tokens - compteurs                 REUSSI notes 4/4, tokens 3/3, total_tokens 12/12, N 2/2                     
+T02 tokens - contenu                   REUSSI 3 lignes identiques a prep_tokens_attendu.tsv                        
+T02 notes - contenu                    REUSSI 4 lignes identiques a prep_notes_attendu.tsv                         
+T03 MR1 frequences produit-terme       REUSSI 16 lignes identiques a mr1_attendu.tsv                               
+T04 MR2 df, N et TF-IDF                REUSSI 16 lignes identiques a mr2_attendu.tsv                               
+T05 MR3 effectifs et moyennes mensuels REUSSI 5 lignes identiques a mr3_attendu.tsv                                
+NF04 refus d'ecraser une sortie        REUSSI code retour 2 (attendu 2)                                            
+
+
+

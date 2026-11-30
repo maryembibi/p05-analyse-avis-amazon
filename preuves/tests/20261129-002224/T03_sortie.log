@@ -1,0 +1,16 @@
+PTEST1	ice	2
+PTEST1	leak	1
+PTEST1	maker	1
+PTEST1	quiet	2
+PTEST1	reliable	1
+PTEST2	broken	1
+PTEST2	door	3
+PTEST2	not	1
+PTEST2	quiet	1
+PTEST2	seal	1
+PTEST2	work	1
+PTEST3	filter	2
+PTEST3	leak	1
+PTEST3	not	1
+PTEST3	quiet	1
+PTEST3	water	2

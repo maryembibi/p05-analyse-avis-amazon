@@ -1,0 +1,24 @@
+  ... 200,000 lignes lues, 40,038 avis retenus
+  ... 400,000 lignes lues, 80,143 avis retenus
+  ... 600,000 lignes lues, 120,145 avis retenus
+  ... 800,000 lignes lues, 159,724 avis retenus
+  ... 1,000,000 lignes lues, 200,497 avis retenus
+  ... 1,200,000 lignes lues, 240,915 avis retenus
+  ... 1,400,000 lignes lues, 281,529 avis retenus
+  ... 1,600,000 lignes lues, 320,118 avis retenus
+  ... 1,800,000 lignes lues, 359,901 avis retenus
+  ... 2,000,000 lignes lues, 398,567 avis retenus
+
+=== PREPARATION TERMINEE : lot20pct_nlp-v1_20261128-232422 ===
+Lignes lues               : 2,128,605
+Hors lot (20 % produits) : 1,700,649
+Rejetes                   : 0  {}
+Doublons                  : 4,564
+Avis retenus (notes)      : 423,392
+Avis retenus (tokens)     : 423,046  (sans token : 346)
+N produits (pour MR2)     : 18,858
+Tokens / vocabulaire      : 7,762,911 / 64,476
+Periode                   : 2002-11 -> 2023-09
+Duree                     : 36.3 s
+
+Sorties dans : silver\lot20pct_nlp-v1_20261128-232422

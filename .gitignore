@@ -1,9 +1,20 @@
-# Donnees : non versionnees (volume, conditions d'usage)
+# Donnees : non versionnees (volume, conditions d'usage du jeu)
 *.jsonl.gz
+!p05-mapreduce/donnees-test/avis_jouet.jsonl.gz
 silver/
+bronze/
+gold/
 echantillon_temoin.json
+restitution/lot*/
+
+# Journaux volumineux des runs (garder resume.txt et les bilans)
+preuves/runs/**/*.err.log
+preuves/tests/**/silver/
 
 # Builds et caches
-target/
+p05-mapreduce/target/
 __pycache__/
 *.pyc
+*.zip
+p05-final/
+avancement_du_projet.txt
